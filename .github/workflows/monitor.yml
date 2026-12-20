@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check-deals:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -25,8 +25,7 @@ jobs:
       - name: Zainstaluj zależności i Chromium
         run: |
           pip install -r requirements.txt
-          python -m playwright install chromium
-          python -m playwright install-deps chromium
+          python -m playwright install --with-deps chromium
 
       - name: Uruchom skaner promocji
         env:
