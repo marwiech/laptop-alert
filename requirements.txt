@@ -1,4 +1,4 @@
-playwright
-httpx
+patchright
 beautifulsoup4
 lxml
+httpx
