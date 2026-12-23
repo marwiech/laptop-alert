@@ -42,7 +42,12 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           ZARA_NTFY_TOPIC: ${{ secrets.ZARA_NTFY_TOPIC }}
-        run: python zara_monitor.py
+        run: |
+          if command -v xvfb-run >/dev/null 2>&1; then
+            xvfb-run -a --server-args="-screen 0 1366x900x24" python zara_monitor.py
+          else
+            python zara_monitor.py
+          fi
 
       - name: Zapisz wyłączenie alertu po wysłaniu powiadomienia
         if: steps.guard.outputs.skip != 'true'
