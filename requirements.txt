@@ -1,4 +1,5 @@
 patchright
+httpx
+curl_cffi
 beautifulsoup4
 lxml
-httpx
